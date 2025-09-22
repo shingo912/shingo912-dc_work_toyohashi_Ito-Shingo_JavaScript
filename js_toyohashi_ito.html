@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <title>piano</title>
+    </head>
+    <body>
+        <!-- モーダル用背景 -->
+        <div id="back_layer"></div>
+        <!-- 演奏中表示エリア（音階名または楽曲名） -->
+        <div id="melody-background"></div>
+
+         <!-- ピアノ鍵盤コンテナ -->
+        <div id="keyboard-countainer">
+             <!-- 白鍵：ド〜シ -->
+            <div id="do-Button">ド</div>
+            <div id="re-Button">レ</div>
+            <div id="mi-Button">ミ</div>
+            <div id="fa-Button">ファ</div>
+            <div id="so-Button">ソ</div>
+            <div id="ra-Button">ラ</div>
+            <div id="si-Button">シ</div>
+            
+            <!-- 黒鍵 -->
+            <div id="do-shape-Button">ド#</div>
+            <div id="re-shape-Button">レ#</div>
+            <div id="fa-shape-Button">ファ#</div>
+            <div id="so-shape-Button">ソ#</div>
+            <div id="ra-shape-Button">ラ#</div>
+        </div>
+
+        <!-- キーボード鍵盤モード用画像 -->
+        <div id="keyboard-img"><img src="images/keybord_2.png" alt="鍵盤の解説用"></div>
+
+        <!-- 自動演奏ボタン -->
+        <div id="Auto-melody">自動演奏</div>
+
+        <!-- オクターブ調整コントロール -->
+        <p><span id="octg"></span><br /><input id="oct" style="width: 100%;" max="6" min="2" type="range" value="4" /></p>
+
+          <!-- キーボード鍵盤モード切り替えボタン -->
+        キーボード鍵盤モード<input id="check" type="checkbox">
+
+         <!-- ===== キーボード操作説明モーダル ===== -->
+        <div id="modal">
+
+            <p>キーボード鍵盤モードの解説</p>
+            <!-- 画像スライダー（Swiper使用） -->
+            <div class="swiper image-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="images/keybord_1.jpg" alt="鍵盤">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/keybord_2.png" alt="鍵盤の解説用">
+                    </div>
+                </div>
+                <!-- Swiperナビゲーション要素 -->
+                <div class="swiper-pagination image-pagination"></div>
+                <div class="swiper-button-next image-next"></div>
+                <div class="swiper-button-prev image-prev"></div>
+            </div>
+            
+            <!-- テキストスライダー部分 -->
+            <div class="swiper text-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">「A」が「ド」の音に対応しています</div>
+                    <div class="swiper-slide">「A」から順に右に進むごとに音階が上がっていき「 ] 」で「シ」となります</div>
+                    <div class="swiper-slide">「Q」～「 [ 」、「Z」～「shiftキー」も対応しており、それぞれ表示されているオクターブより１オクターブ上、下の音が出力されます</div>
+                    <div class="swiper-slide">「2」～「6」も対応しており、オクターブを変更することができます</div>
+                </div>
+                <!-- Swiperナビゲーション要素 -->
+                <div class="swiper-pagination text-pagination"></div>
+                <div class="swiper-button-next text-next"></div>
+                <div class="swiper-button-prev text-prev"></div>
+            </div>
+            <!-- モーダル閉じるボタン -->
+            <button id="close">閉じる</button>
+        </div>
+
+        <!-- ===== CSS設定 ===== -->
+        <style>
+             /* 演奏表示エリア */
+            #melody-background{
+                background-color: rgb(234, 230, 130);
+                width: 65vw;
+                height: 10vh;
+                margin: 0 auto 40px auto;
+                font-size: 4vw;
+                line-height: 10vh;
+                text-align: center;
+                color: rgb(95, 59, 59);
+            }
+
+             /* ピアノ鍵盤コンテナ */
+            #keyboard-countainer{
+                margin: 0 auto;
+                width: 70vw;
+                position: relative;
+                display: flex;
+                gap: 0;
+            }
+
+            /* 白鍵設定 */
+            #do-Button,
+            #re-Button,
+            #mi-Button,
+            #fa-Button,
+            #so-Button,
+            #ra-Button,
+            #si-Button{
+                display: inline-block;
+                border: solid 1px black;
+                background-color: #FFF;
+                color: black;
+                cursor: pointer;     
+                user-select: none;     
+                text-align: center;
+                font-size: 2vw;
+                height: 30vh;
+                line-height: 50vh;
+                width: 10vw;
+                margin: 0 auto;
+                /* 黒鍵より下層に配置 */
+                position: relative;
+                z-index: 0;
+            }
+
+            /* 黒鍵設定 */
+            #do-shape-Button,
+            #re-shape-Button,
+            #fa-shape-Button,
+            #so-shape-Button,
+            #ra-shape-Button{
+                display: inline-block;
+                border: solid 1px black;
+                background-color: black;
+                color: white;  
+                cursor: pointer;
+                user-select: none;
+                text-align: center;
+                font-size: 2vw;
+                line-height: 20vh;  
+                height: 15vh;
+                width: 7vw;
+                /* 白鍵より上層に配置 */
+                position: absolute;
+                z-index: 999;
+            }
+
+            /* 黒鍵の配置設定 */
+            #do-shape-Button {
+                left: 6.5vw;
+            }
+
+            #re-shape-Button {
+                left: 16.5vw;
+            }
+
+            #fa-shape-Button {
+                left: 36.5vw;
+            }
+
+            #so-shape-Button {
+                left: 46.5vw;
+            }
+
+            #ra-shape-Button {
+                left: 56.5vw;
+            }
+
+            /* ホバーエフェクト：全ボタン共通 */
+            #do-Button:hover,
+            #do-shape-Button:hover,
+            #re-Button:hover,
+            #re-shape-Button:hover,
+            #mi-Button:hover,
+            #fa-Button:hover,
+            #fa-shape-Button:hover,
+            #so-Button:hover,
+            #so-shape-Button:hover,
+            #ra-Button:hover,
+            #ra-shape-Button:hover,
+            #si-Button:hover,
+            #Auto-melody:hover {
+                background-color: gray; 
+            }
+
+            /* 押下時のエフェクト設定 */
+            #do-Button:active,
+            #do-shape-Button:active,
+            #re-Button:active,
+            #re-shape-Button:active,
+            #mi-Button:active,
+            #fa-Button:active,
+            #fa-shape-Button:active,
+            #so-Button:active,
+            #so-shape-Button:active,
+            #ra-Button:active,
+            #ra-shape-Button:active,
+            #si-Button:active,
+            #Auto-melody:active {
+                background-color: darkgray; 
+            }
+
+            /* 自動演奏ボタン設定*/
+            #Auto-melody{
+                background-color: rgb(234, 230, 130);
+                width: 40vw;
+                height: 10vh;
+                margin: 40px auto 0 auto;
+                font-size: 4vh;
+                line-height: 10vh;
+                text-align: center;
+                color: black;
+                cursor: pointer;  
+                user-select: none;     
+            }
+
+            /*  キーボード鍵盤モード用画像 */ 
+            #keyboard-img{
+                margin: 10px auto 0 auto;
+                width: 40vw;
+                display: none;
+                text-align: center; 
+            }
+
+            #keyboard-img img{
+                margin: 0 auto;
+                width: 100%; 
+                height: auto; 
+                display: block;      
+            }
+
+            /* モーダル背景設定*/
+            #back_layer {
+                position: fixed; 
+                width: 100%;
+                height: 100%;
+                background-color: #000;
+                opacity: 0.6;
+                z-index: 9999;
+                display: none;
+            }
+
+            /* モーダル配置設定 */
+            #modal {
+                position: fixed;
+                width: 90vw;
+                height: 90vh;   
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                background-color: #c0c0c0;
+                text-align: center;
+                z-index: 10000;
+                display: none;
+                box-sizing: border-box;
+            }
+
+            /* Swiperコンテナ設定 */
+            .swiper {
+                width: 100%;
+                height: 40vh;
+                margin: 20px 0;
+            }
+
+            /* 画像スライダー設定 */
+            .image-swiper {
+                height: 40vh;
+                width: 88vw;
+                margin: 0 auto;
+            }
+
+            /* 画像スライダー内の画像設定 */
+            .image-swiper img{
+                height: auto;  
+                max-height: 40vh; 
+                width: 100%;
+                object-fit: contain; 
+            }
+
+            /* テキストスライダー設定 */
+            .text-swiper {
+                height: 35vh;
+                width: 88vw;
+                margin: 2vh auto;
+            }
+
+             /* スライド個別スタイル */
+            .swiper-slide {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 18px;
+                background: #fff;
+                text-align: center;
+            }
+
+             /* モーダル閉じるボタン設定 */
+            #close{
+                height: 4vh;
+                line-height: 4vh;
+                font-size: 2vh;
+            }
+
+            /* ：自動演奏中の鍵盤無効化用設定 */
+            .disabled {
+                cursor: none !important;
+                opacity: 0.5;
+                pointer-events: none; 
+            }
+
+            /*レスポンシブル設定*/
+            @media all and (max-width: 1300px) {
+                #keyboard-img{
+                    width: 50vw;
+                }
+            }
+
+            @media all and (max-width: 1000px) {
+                #keyboard-img{
+                    width: 70vw;
+                }
+            }
+        
+        </style>
+
+         <!-- ===== JavaScript 実装 ===== -->
+        <script>
+            // ===== グローバル変数定義 =====
+            let melodyTimer;  // 表示タイマー管理
+            let currentOscillator = null; // 現在再生中のオシレーター
+            let ctxa = new (window.AudioContext || window.webkitAudioContext)();// Web Audio APIコンテキスト
+            let isPlaying = false; // 自動演奏状態フラグ
+            let keyboardMode = false; // キーボード入力モード
+            let playTimeouts = []; // 自動演奏用タイマー配列
+
+            // メロディー生成関数
+            function click_melody(oto,vol,time,display,oct){
+                // 既存音声の停止処理
+                if (melodyTimer) {
+                    clearTimeout(melodyTimer);
+                    if (currentOscillator) {
+                        try {
+                            currentOscillator.stop();
+                        } catch (e) {
+                            console.log('オシレーター停止エラー:', e);
+                        }
+                        currentOscillator = null;
+                    }
+
+                }
+
+                // Web Audio API設定
+                let oc0=ctxa.createOscillator(); // 音源生成
+                let oc0g=ctxa.createGain(); // 音量制御
+                let oc0t=ctxa.currentTime; // 現在時刻取得
+                oc0.type='square';// 音のタイプ設定
+                oc0.frequency.value=shs(oto,oct)// 音階を設定
+                oc0g.gain.value=parseFloat(vol); // 音量を設定
+                oc0.connect(oc0g);
+                oc0g.connect(ctxa.destination);
+                // 音声再生開始・停止
+                oc0.start();
+                oc0.stop(oc0t + time); // 音を流す時間を設定
+
+                currentOscillator = oc0;
+        
+                // 音が自然に終了した時にクリア
+                oc0.onended = function() {
+                    if (currentOscillator === oc0) {
+                        currentOscillator = null;
+                    }
+                };
+                //操作時の表示
+                if(display == 'none'){
+                    // 手動演奏時：音階名表示
+                    $('#melody-background').html(oto);
+                    melodyTimer = setTimeout(function(){
+                    $('#melody-background').html('');
+                    }, time * 1000); 	
+                }
+                //自動演奏時の表示
+                else{
+                    $('#melody-background').html(display);	
+                    melodyTimer = setTimeout(function(){
+                }, time * 1000);  
+                }   
+            }
+
+            // ===== 音階→周波数変換関数 =====
+            function shs(oto,oct){
+                let onkai = 0;
+                if (oto == 'ド'){
+                    onkai = 0;
+                }
+                else if (oto == 'ド#'){
+                    onkai = 1;
+                }
+                else if (oto == 'レ'){
+                    onkai = 2;
+                }
+                else if (oto == 'レ#'){
+                    onkai = 3;
+                }
+                else if (oto == 'ミ'){
+                    onkai = 4;
+                }
+                else if (oto == 'ファ'){
+                    onkai = 5;
+                }
+                else if (oto == 'ファ#'){
+                    onkai = 6;
+                }
+                else if (oto == 'ソ'){
+                    onkai = 7;
+                }
+                else if (oto == 'ソ#'){
+                    onkai = 8;
+                }
+                else if (oto == 'ラ'){
+                    onkai = 9;
+                }
+                else if (oto == 'ラ#'){
+                    onkai = 10;
+                }
+                else if (oto == 'シ') {
+                    onkai = 11;
+                }
+                else{
+                    onkai = 0;
+                }
+
+                if((oct+parseInt($('#oct').val()))<2){
+                    return 442*(Math.pow(2,parseInt(2)-4+(parseInt(onkai )-9)/12));
+                }
+                else if ((oct+parseInt($('#oct').val()))>6){
+                    return 442*(Math.pow(2,parseInt(6)-4+(parseInt(onkai )-9)/12));
+                }
+                else{
+                    return 442*(Math.pow(2,parseInt($('#oct').val())+oct-4+(parseInt(onkai )-9)/12));
+                }
+            }
+
+            // ===== 自動演奏停止・初期化関数 =====
+            function stopAutoPlay() {
+                isPlaying = false;
+
+                // 全タイマークリア
+                playTimeouts.forEach(timeout => clearTimeout(timeout));
+                playTimeouts = [];
+                
+                // 現在の音を停止
+                if (currentOscillator) {
+                    try {
+                        currentOscillator.stop();
+                    } catch (e) {}
+                    currentOscillator = null;
+                }
+                
+                // melodyTimerをクリア
+                if (melodyTimer) {
+                    clearTimeout(melodyTimer);
+                }
+                
+                // 初期状態に戻す
+                $('#do-Button,#do-shape-Button, #re-Button,#re-shape-Button, #mi-Button, #fa-Button,#fa-shape-Button, #so-Button,#so-shape-Button, #ra-Button,#ra-shape-Button, #si-Button').removeClass('disabled');
+                $('#melody-background').html('');
+                $('#Auto-melody').html('自動演奏');
+            }
+
+            // 自動演奏を行う関数
+            function Auto_melody(){
+                // 演奏中に演奏停止ボタンが押された場合は停止
+                if (isPlaying) {
+                    stopAutoPlay();
+                    return;
+                }
+
+                isPlaying = true;
+
+                // 手動操作無効化
+                $('#do-Button,#do-shape-Button, #re-Button,#re-shape-Button, #mi-Button, #fa-Button,#fa-shape-Button, #so-Button,#so-shape-Button, #ra-Button,#ra-shape-Button, #si-Button').addClass('disabled');
+                $('#Auto-melody').html('演奏中止');
+
+                // ===== 楽曲データ定義 =====
+                const Twinkle_Twinkle_Little_Star = [['ド', 0.5], ['休符', 0.5], ['ド', 0.5], ['休符', 0.5], ['ソ', 0.5], ['休符', 0.5], ['ソ', 0.5], ['休符', 0.5],
+                                                    ['ラ', 0.5], ['休符', 0.5], ['ラ', 0.5], ['休符', 0.5], ['ソ', 2],
+                                                    ['ファ', 0.5], ['休符', 0.5], ['ファ', 0.5], ['休符', 0.5], ['ミ', 0.5], ['休符', 0.5], ['ミ', 0.5], ['休符', 0.5],
+                                                    ['レ', 0.5], ['休符', 0.5], ['レ', 0.5], ['休符', 0.5], ['ド', 2],
+                                                    ['ソ', 0.5], ['休符', 0.5], ['ソ', 0.5], ['休符', 0.5], ['ファ', 0.5], ['休符', 0.5], ['ファ', 0.5], ['休符', 0.5],
+                                                    ['ミ', 0.5], ['休符', 0.5], ['ミ', 0.5], ['休符', 0.5], ['レ', 2],
+                                                    ['ソ', 0.5], ['休符', 0.5], ['ソ', 0.5], ['休符', 0.5], ['ファ', 0.5], ['休符', 0.5], ['ファ', 0.5], ['休符', 0.5],
+                                                    ['ミ', 0.5], ['休符', 0.5], ['ミ', 0.5], ['休符', 0.5], ['レ', 2],
+                                                    ['ド', 0.5], ['休符', 0.5], ['ド', 0.5], ['休符', 0.5], ['ソ', 0.5], ['休符', 0.5], ['ソ', 0.5], ['休符', 0.5],
+                                                    ['ラ', 0.5], ['休符', 0.5], ['ラ', 0.5], ['休符', 0.5], ['ソ', 2],
+                                                    ['ファ', 0.5], ['休符', 0.5], ['ファ', 0.5], ['休符', 0.5], ['ミ', 0.5], ['休符', 0.5], ['ミ', 0.5], ['休符', 0.5],
+                                                    ['レ', 0.5], ['休符', 0.5], ['レ', 0.5], ['休符', 0.5], ['ド', 4]
+                                                    ];
+
+                const tulip= [['ド', 0.5], ['レ', 0.5], ['ミ', 1], ['ド', 0.5], ['レ', 0.5], ['ミ', 1],
+                            ['ソ', 0.5], ['ミ', 0.5], ['レ', 0.5], ['ド', 0.5], ['レ', 0.5], ['ミ', 0.5], ['レ', 1],
+                            ['ド', 0.5], ['レ', 0.5], ['ミ', 1], ['ド', 0.5], ['レ', 0.5], ['ミ', 1], ['ソ', 0.5], ['ミ', 0.5], ['レ', 0.5], ['ド', 0.5], ['レ', 0.5], ['ミ', 0.5], ['ド', 1],
+                            ['ソ', 0.25], ['休符', 0.25], ['ソ', 0.25], ['休符', 0.25], ['ミ', 0.25], ['休符', 0.25], ['ソ', 0.25], ['休符', 0.25],
+                            ['ラ', 0.25], ['休符', 0.25], ['ラ', 0.25], ['休符', 0.25], ['ソ', 1],
+                            ['ミ', 0.25], ['休符', 0.25], ['ミ', 0.25], ['休符', 0.25], ['レ', 0.25], ['休符', 0.25], ['レ', 0.25], ['休符', 0.25], ['ド', 4]
+                            ];
+
+                // ランダム楽曲選択
+                const ran = Math.floor(Math.random() * 2); 
+
+                let selectedMelody;
+                let melody_tytle;
+
+                if(ran==0){
+                        selectedMelody = Twinkle_Twinkle_Little_Star;
+                        melody_tytle = '自動演奏中です：きらきら星'
+                }
+                else{
+                    selectedMelody = tulip;
+                    melody_tytle = '自動演奏中です：チューリップの歌'
+                }
+
+                // 再起関数にて演奏
+                function playMelody(melody) {
+                let index = 0; 
+
+                function playNext(){
+                    // 演奏中に演奏停止ボタンが押された場合は停止
+                    if (!isPlaying) return;
+
+                    if(index < melody.length){
+                        
+                        if(melody[index][0] == '休符'){
+                            vol = 0;
+                        } else {
+                            vol = 0.5;
+                        }
+                        click_melody(melody[index][0],vol,melody[index][1],melody_tytle,0)
+                        index++;
+                        const timeout = setTimeout(playNext, melody[index-1][1] * 1000);
+                        playTimeouts.push(timeout);
+                    } else {
+                        stopAutoPlay();
+                    }
+                }
+                playNext();
+                }
+                playMelody(selectedMelody);
+            }
+
+            // スライダーの値が変更されたときのイベントリスナー
+            $('#oct').on('input', function() {
+                $('#octg').html('オクターブ : ' + $('#oct').val());
+            });
+
+            // 初期表示の設定
+            $('#octg').html('オクターブ : ' +$('#oct').val());
+
+
+            // 鍵盤クリックイベント
+            $('#do-Button').click(function() { click_melody('ド',0.5,1,'none',0); });
+            $('#do-shape-Button').click(function() { click_melody('ド#',0.5,1,'none',0); });
+            $('#re-Button').click(function() { click_melody('レ',0.5,1,'none',0); });
+            $('#re-shape-Button').click(function() { click_melody('レ#',0.5,1,'none',0); });
+            $('#mi-Button').click(function() { click_melody('ミ',0.5,1,'none',0); });
+            $('#fa-Button').click(function() { click_melody('ファ',0.5,1,'none',0); });
+            $('#fa-shape-Button').click(function() { click_melody('ファ#',0.5,1,'none',0); });
+            $('#so-Button').click(function() { click_melody('ソ',0.5,1,'none',0); });
+            $('#so-shape-Button').click(function() { click_melody('ソ#',0.5,1,'none',0); });
+            $('#ra-Button').click(function() { click_melody('ラ',0.5,1,'none',0); });
+            $('#ra-shape-Button').click(function() { click_melody('ラ#',0.5,1,'none',0); });
+            $('#si-Button').click(function() { click_melody('シ',0.5,1,'none',0); });
+
+
+            // 自動演奏ボタン
+            $('#Auto-melody').click(Auto_melody)
+
+            // ===== キーボードモード制御 =====
+            $('#check').change(function(){
+                // チェックボックスにチェックが入ると起動
+                if (this.checked) {
+                    // キーボード画像を表示
+                    $('#keyboard-img').fadeIn();
+                    // モード有効化＋説明モーダル表示
+                    $('#back_layer, #modal').fadeIn(function(){
+                        // Swiper初期化
+                        const imageSwiper = new Swiper('.image-swiper', {
+                            slidesPerView: 1,
+                            spaceBetween: 30,
+                            pagination: {
+                                el: '.image-pagination',  
+                                clickable: true,
+                            },
+                            navigation: {
+                                nextEl: '.image-next',    
+                                prevEl: '.image-prev',    
+                            },
+                        });
+                        keyboardMode = true;
+                        const textSwiper = new Swiper('.text-swiper', {
+                            slidesPerView: 1,
+                            spaceBetween: 30,
+                            pagination: {
+                                el: '.text-pagination',
+                                clickable: true,
+                            },
+                            navigation: {
+                                nextEl: '.text-next',     
+                                prevEl: '.text-prev',     
+                            },
+                        });
+                    });
+                }else {
+                    // チェックOFF時：keyboardMode無効化
+                    keyboardMode = false;
+                    // キーボード画像を非表示
+                    $('#keyboard-img').fadeOut();
+                    // モーダルが開いている場合は閉じる
+                    $('#back_layer, #modal').fadeOut();
+                }
+            });
+
+            // 閉じるボタンのイベントハンドラーを追加
+            $('#close').click(function(){
+                // モーダルとバックレイヤーをフェードアウト
+                $('#back_layer, #modal').fadeOut();
+            });
+
+            // 基本オクターブ（A-]）
+            const basicKeys = {
+                'a': 'ド', 's': 'ド#', 'd': 'レ', 'f': 'レ#', 'g': 'ミ',
+                'h': 'ファ', 'j': 'ファ#', 'k': 'ソ', 'l': 'ソ#', 
+                ';': 'ラ', ':': 'ラ#', ']': 'シ'
+            };
+            
+            // 下位オクターブ（Z-Shift）
+            const lowerKeys = {
+                'z': 'ド', 'x': 'ド#', 'c': 'レ', 'v': 'レ#', 'b': 'ミ',
+                'n': 'ファ', 'm': 'ファ#', ',': 'ソ', '.': 'ソ#', 
+                '/': 'ラ', '_': 'ラ#'
+            };
+            
+            // 上位オクターブ（Q-[）
+            const upperKeys = {
+                'q': 'ド', 'w': 'ド#', 'e': 'レ', 'r': 'レ#', 't': 'ミ',
+                'y': 'ファ', 'u': 'ファ#', 'i': 'ソ', 'o': 'ソ#', 
+                'p': 'ラ', '@': 'ラ#', '[': 'シ'
+            };
+            
+            // オクターブ変更（数字キー）
+            const octaveKeys = {'2': '2', '3': '3', '4': '4', '5': '5', '6': '6'};
+
+            // キーボードイベントリスナー
+            $(document).keydown(function(event) {
+                // キーボード鍵盤モードがONの場合のみ動作
+                if (!keyboardMode) return;
+                
+                // 自動演奏中は無効
+                if (isPlaying) return;
+                
+                // 各キーに対応する処理
+                if (basicKeys[event.key]) {
+                click_melody(basicKeys[event.key], 0.5, 1, 'none', 0);
+                } 
+                else if (lowerKeys[event.key]) {
+                    click_melody(lowerKeys[event.key], 0.5, 1, 'none', -1);
+                } 
+                else if (upperKeys[event.key]) {
+                    click_melody(upperKeys[event.key], 0.5, 1, 'none', 1);
+                } 
+                else if (event.shiftKey) {
+                    click_melody('シ', 0.5, 1, 'none', -1);
+                } 
+                else if (octaveKeys[event.key]) {
+                    $('#oct').val(event.key);
+                    $('#octg').html('オクターブ : ' + event.key);
+                }
+            });
+        </script>
+    </body>
+</html>

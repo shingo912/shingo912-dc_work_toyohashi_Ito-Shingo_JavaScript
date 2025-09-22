@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK19</title>
+</head>
+<body>
+    <script> 
+        function start_enhanceString(input) {
+            let processed = input.slice(0,1);
+            return input.replace(processed, processed.toUpperCase())
+        }
+        function find_word(input) {
+            const words = input.split(" ");
+            for (let i = 0; i < words.length; i++){
+                if (words[i] === "like"){
+                    let processed = words[i].concat(" exists.")
+                    return processed
+                }
+            }
+            let processed = words[i].concat("does not exist.");
+            return processed
+        }
+        let nyuuryoku = "i like baseball";
+        let answer = start_enhanceString(nyuuryoku);
+        document.write(`<p>${answer}</p>`); 
+        answer = find_word(nyuuryoku);
+        document.write(`<p>${answer}</p>`); 
+    </script> 
+</body>
+</html>

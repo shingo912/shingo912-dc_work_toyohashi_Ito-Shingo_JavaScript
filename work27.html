@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK27</title>
+    <style>
+        body {
+            background-color: #ddd;
+        }
+        #slider {
+            width: 80%;
+            background-color: #fff;
+            padding: 0;
+        }
+
+        #slider img{
+            margin: 0 auto;
+            width: 25%;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="slick-1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="slick-1.8.1/slick/slick-theme.css"/>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="slick-1.8.1/slick/slick.min.js"></script>			
+</head>
+<body>
+    <div id="slider">
+        <img src="images/gallery01.jpg" alt="宇宙飛行士と月">
+        <img src="images/gallery02.jpg" alt="朝日と石">
+        <img src="images/gallery03.jpg" alt="鏡のような湖">
+        <img src="images/gallery04.jpg" alt="ハートの風船">
+    </div>
+    <script>
+        $('#slider').slick({
+            autoplay: true, // 自動再生
+            autoplaySpeed: 5000, // 再生速度（ミリ秒設定） 1000ミリ秒=1秒
+            infinite: true, // 無限スライド
+            slidesToShow: 3, // 表示するスライド枚数
+            slidesToScroll: 1// スライドする数
+        });
+    </script>
+</body>
+</html>

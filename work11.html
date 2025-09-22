@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK11</title>
+</head>
+<body>
+    <script> 
+        let numbers = new Array();
+        for(let i=0;i<5;i++){
+            numbers.push(Math.floor(Math.random() * 100) + 1);
+        }
+        for(i=0;i<5;i++){
+            if((numbers[i]%2)==0){
+                document.write(`<p>${numbers[i]}（偶数）</p>`);
+            }
+            else{
+                document.write(`<p>${numbers[i]}（奇数）</p>`);                
+            }
+        }
+    </script> 
+</body>
+</html>

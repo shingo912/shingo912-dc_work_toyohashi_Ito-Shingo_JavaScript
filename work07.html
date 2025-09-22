@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK07</title>
+</head>
+<body>
+    <script> 
+
+        let result1;
+
+        const seisu = Math.floor(Math.random() * 100) + 1; 
+        document.write(`<p>${seisu}</p>`); 
+        switch(seisu % 3){
+            case 0:
+                switch(seisu % 6){
+                    case 0:
+                        result1 = "3と6の倍数です";
+                        break
+                    default:
+                        result1 = "3の倍数で、6の倍数ではありません";
+                }
+                break
+            default:
+                result1 = "倍数ではありません";
+        }
+
+        document.write(`<p>${result1}</p>`);
+        
+        const random01 = Math.floor(Math.random() * 10) + 1; 
+        const random02 = Math.floor(Math.random() * 10) + 1; 
+
+        if (random01 > random02) {
+            switch(random01 % 3){
+                case 0:
+                    switch(random02 % 3){
+                        case 0:
+                            document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random01の方が大きいです。2つの数字のうち、3の倍数となる数字は2つです。</p>`);
+                            break
+
+                        default:
+                            document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random01の方が大きいです。2つの数字のうち、3の倍数となる数字は1つです。</p>`); 
+                    }
+                    break
+
+                default:
+                    switch(random02 % 3){
+                            case 0:
+                                document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random01の方が大きいです。2つの数字のうち、3の倍数となる数字は1つです。</p>`); 
+                                break
+
+                            default:
+                                document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random01の方が大きいです。2つの数字のうち、3の倍数となる数はありません。</p>`); 
+                        }
+                        break 
+            }
+                   
+        } 
+
+        else if (random01 < random02) {
+            switch(random01 % 3){
+                case 0:
+                    switch(random02 % 3){
+                        case 0:
+                            document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random02の方が大きいです。2つの数字のうち、3の倍数となる数字は2つです。</p>`); 
+                            break
+
+                        default:
+                            document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random02の方が大きいです。2つの数字のうち、3の倍数となる数字は1つです。</p>`); 
+                    }
+                    break
+
+                default:
+                    switch(random02 % 3){
+                            case 0:
+                                document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random02の方が大きいです。2つの数字のうち、3の倍数となる数字は1つです。</p>`); 
+                                break
+
+                            default:
+                                document.write(`<p>random01 = ${random01}, random02 = ${random02} です。 random02の方が大きいです。2つの数字のうち、3の倍数となる数はありません。</p>`); 
+                        }
+                        break 
+            }
+        }
+
+        else{
+            switch(random01 % 3){
+                case 0:
+                    document.write(`<p>random01 = ${random01}, random02 = ${random02} です。  2つは同じ数です。2つの数字のうち、3の倍数となる数字は2つです。</p>`);
+                    break
+                default:
+                    document.write(`<p>random01 = ${random01}, random02 = ${random02} です。  2つは同じ数です。2つの数字のうち、3の倍数となる数はありません。</p>`);   
+            }
+        }
+    </script> 
+</body>
+</html>

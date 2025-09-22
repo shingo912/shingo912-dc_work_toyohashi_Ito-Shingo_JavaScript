@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK12</title>
+</head>
+<body>
+    <script> 
+        let class01 = {"tokugawa":Math.floor(Math.random() * 100) + 1,"oda":Math.floor(Math.random() * 100) + 1,"toyotomi":Math.floor(Math.random() * 100) + 1,"takeda":Math.floor(Math.random() * 100) + 1};
+        let class02 = {"minamoto":Math.floor(Math.random() * 100) + 1,"taira":Math.floor(Math.random() * 100) + 1,"sugawara":Math.floor(Math.random() * 100) + 1,"fujiwara":Math.floor(Math.random() * 100) + 1};
+        if(class01["oda"] > class02["sugawara"]){
+            document.write(`<p>odaさんの点数は${class01["oda"]}、sugawaraさんの点数は${class02["sugawara"]}です。odaさんの点数のほうが高いです</p>`);
+        }
+        else if(class01["oda"] < class02["sugawara"]){
+            document.write(`<p>odaさんの点数は${class01["oda"]}、sugawaraさんの点数は${class02["sugawara"]}です。sugawaraさんの点数のほうが高いです</p>`);
+        }
+        else{
+            document.write(`<p>odaさんの点数は${class01["oda"]}、sugawaraさんの点数は${class02["sugawara"]}です。点数は同じです</p>`);
+        }
+
+        let average1 = (class01["tokugawa"] + class01["oda"] + class01["toyotomi"] + class01["takeda"]) / 4;
+        let average2 = (class02["minamoto"] + class02["taira"] + class02["sugawara"] + class02["fujiwara"]) / 4;
+        document.write(`<p>class01の平均点は${average1}、class02の平均点は${average2}</p>`);
+
+    </script> 
+</body>
+</html>

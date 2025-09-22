@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK18</title>
+</head>
+<body>
+    <script> 
+        function circle(x){
+            const menseki = x * x * Math.PI;
+            const tyokei = 2*x;
+            return [menseki,tyokei];
+        }
+        const hannkei = 4;
+        let array = circle(hannkei)
+        document.write(`<p>円の面積は ${array[0]} 直径は${array[1]}です</p>`); 
+    </script> 
+</body>
+</html>

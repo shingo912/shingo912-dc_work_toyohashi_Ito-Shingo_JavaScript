@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK16</title>
+</head>
+<body>
+    <script> 
+        class human{
+            constructor(name,age){
+                this.name = name;
+                this.age = age;
+                this.calc_age = function(){
+                    document.write(`<p>${this.name}さんは成人してから${this.age-18}年経っています</p>`);    
+                }
+            }
+        }
+
+        let taro = new human("太郎",28)
+        taro.calc_age()
+        let jiro = new human("次郎", 22)
+        jiro.calc_age()
+
+    </script> 
+</body>
+</html>

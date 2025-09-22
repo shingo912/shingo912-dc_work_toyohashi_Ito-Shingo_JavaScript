@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>WORK26</title>
+</head>
+<body>
+    <div id = "background">
+        <div id = "monitor">00:00.00</div>
+        <div id ="container">
+            <input type="button" value="Start" id="Start">
+            <input type="button" value="Stop" id="Stop" disabled>
+            <input type="button" value="Reset" id="Reset" disabled>
+        </div>
+    </div>
+    <style>
+        #background{
+            width: 100%;
+            height: 45vh;
+            background-color: #0F0;
+            padding: 20px 0 0 0;
+            border-radius: 10px;
+        }
+        #container{
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 0;
+        }
+        #monitor{
+            margin: 0 auto;
+            border-radius: 10px;
+            width: 75%;
+            height: 20vh;
+            line-height: 20vh;
+            color: #fff;
+            text-align: center;
+            background-color: black;
+            font-size: 10vh;
+        }
+        #Start,
+        #Stop,
+        #Reset{
+            margin: 0;
+            border-radius: 10px;
+            width: 25%;
+            height: 10vh;
+            font-size: 5vh;
+            line-height: 10vh;
+            color: #fff;
+            text-align: center;
+            background-color: black;
+        }
+        #Stop,
+        #Reset{
+            opacity: 0.3;
+        }
+
+    </style>
+    <script> 
+        let timer;
+        let sec = 0;
+
+        function click_Start(){
+            timer = setInterval(count_up,10); 
+        }
+
+         function count_up(){
+            const monitor = document.getElementById('monitor');
+            sec++;
+            var millisecond = sec % 100;
+            if(millisecond === 100){
+                var millisecond = 0;
+            }
+            var seconds = Math.floor(sec / 100) % 60;
+            var minutes = Math.floor(sec / 6000);
+            monitor.textContent = String(minutes).padStart(2,"0") + ':' + String(seconds).padStart(2,"0") + '.' + String(millisecond).padStart(2,"0");
+        }
+
+        function operation(){
+            const start = document.getElementById('Start');
+            start.style.opacity = 0.3;
+            start.disabled = true; 
+            const stop = document.getElementById('Stop');
+            stop.style.opacity = 1;
+            stop.disabled = false; 
+            const reset = document.getElementById('Reset');
+            reset.style.opacity = 0.3;
+            reset.disabled = true;
+        }
+
+
+        function click_Stop(){
+            clearInterval(timer);
+        }
+
+        function stopped(){
+            const start = document.getElementById('Start');
+            start.style.opacity = 1;
+            start.disabled = false; 
+            const stop = document.getElementById('Stop');
+            stop.style.opacity = 0.3;
+            stop.disabled = true; 
+            const reset = document.getElementById('Reset');
+            reset.style.opacity = 1;
+            reset.disabled = false; 
+        }
+
+
+        function click_Reset(){
+            clearInterval(timer);
+            sec = 0;
+            var millisecond = sec % 100;
+            var seconds = Math.floor(sec / 100) % 60;
+            var minutes = Math.floor(sec / 6000);
+            monitor.textContent = String(minutes).padStart(2,"0") + ':' + String(seconds).padStart(2,"0") + '.' + String(millisecond).padStart(2,"0");
+        }
+
+        function reset(){
+            const start = document.getElementById('Start');
+            start.style.opacity = 1;
+            start.disabled = false; 
+            const stop = document.getElementById('Stop');
+            stop.style.opacity = 0.3;
+            stop.disabled = true; 
+            const reset = document.getElementById('Reset');
+            reset.style.opacity = 0.3;
+            reset.disabled = true; 
+        }
+
+        let Start = document.getElementById('Start');
+        Start.addEventListener('click', click_Start); 
+        Start.addEventListener('click', operation); 
+
+        let Stop = document.getElementById('Stop');
+        Stop.addEventListener('click', click_Stop); 
+        Stop.addEventListener('click', stopped);
+
+        let Reset = document.getElementById('Reset');
+        Reset.addEventListener('click', click_Reset); 
+        Reset.addEventListener('click', reset); 
+    </script>
+</body>
+</html>

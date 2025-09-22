@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>WORK25</title>
+</head>
+<body>
+    <div id="textbox">
+        <p id="element_1">要素1</p>
+    </div>
+    <input type="button" value="ボタン" id="button">
+    <script> 
+        function click_button(){
+            const id1 = document.getElementById('element_1');
+            id1.textContent = '変更後テキスト'
+            let new_element = document.createElement('p');
+            new_element.textContent = '追加テキスト';
+            new_element.style.fontSize = 30 + 'px';
+            new_element.style.color = '#ff0000';
+            id1.after(new_element); 
+            const id2 = document.getElementById('textbox'); 
+            id2.style.backgroundColor = '#ffff00'
+        }
+
+        let button = document.getElementById('button');
+        button.addEventListener('click', click_button); 
+    </script>
+</body>
+</html>

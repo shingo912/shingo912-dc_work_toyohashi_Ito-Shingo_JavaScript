@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK13</title>
+</head>
+<body>
+    <script> 
+        function multiplication(x){
+            if((x % 2)==0){
+                x = x*10;
+                return x;
+            }
+            else{
+                x = x*100;
+                return x;
+            }
+        }
+        
+        let answer = multiplication(Math.floor(Math.random() * 10) + 1);
+        document.write(`<p>${answer}</p>`);
+
+
+    </script> 
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>WORK17</title>
+</head>
+<body>
+    <script> 
+        let birthday = new Date(1999, 9, 3); 
+
+        let today = new Date();
+
+        let diffDays = Math.floor((today - birthday)/ (1000 * 60 * 60 * 24));
+
+        document.write(`<p>私が生まれてから ${diffDays} 日です</p>`); 
+
+    </script> 
+</body>
+</html>
